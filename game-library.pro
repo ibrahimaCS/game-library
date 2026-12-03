@@ -9,11 +9,36 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    main.cpp \
-    mainwindow.cpp
+    src/ContenuAdditionel.cpp \
+    src/CsvExporter.cpp \
+    src/DLC.cpp \
+    src/Game.cpp \
+    src/GameFilterProxy.cpp \
+    src/JsonIO.cpp \
+    src/Library.cpp \
+    src/main.cpp \
+    src/mainwindow.cpp \
+    src/MediaItem.cpp \
+    src/Mod.cpp  \
+    src/ModGameplay.cpp \
+    src/ModGraphique.cpp \
+    src/Plateform.cpp
 
 HEADERS += \
-    mainwindow.h
+    headers/ContenuAdditionel.h \
+    headers/CsvExporter.h \
+    headers/DLC.h \
+    headers/Game.h \
+    headers/GameFilterProxy.h \
+    headers/JsonIO.h \
+    headers/Library.h \
+    headers/main.h \
+    headers/mainwindow.h \
+    headers/MediaItem.h \
+    headers/Mod.h  \
+    headers/ModGameplay.h \
+    headers/ModGraphique.h \
+    headers/Plateform.h
 
 FORMS += \
     mainwindow.ui
