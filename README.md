@@ -109,9 +109,9 @@ contient uniquement :
 
 ---
 
-### Lot A — Hiérarchie MediaItem + Modèle Qt + Persistance JSON
+### Lot A — Hiérarchie MediaItem + Modèle Qt + Persistance (JSON + CSV)
 
-**Possède l'arbre complet des éléments affichables + le QAbstractItemModel.**
+**Possède l'arbre complet des éléments affichables + le QAbstractItemModel + toute la persistance.**
 
 #### `src/MediaItem.cpp`
 - Constructeur avec initialisation de `m_dateAjout = QDateTime::currentDateTime()`
@@ -149,6 +149,11 @@ contient uniquement :
 - **Point clé non-bloquant** : A n'a besoin que de la signature de `ContenuAdditionnel::fromJson()`
   (co-écrite en Phase 1), pas de son implémentation
 
+#### `src/CsvExporter.cpp`
+- `charger()` retourne `false` (format asymétrique)
+- `sauvegarder()` : parcourt la Library, aplatit chaque jeu en ligne CSV
+  avec `QTextStream` et séparateur `;`
+
 #### `bibliotheque-exemple.json`
 - Environ 10 jeux répartis sur 3 plateformes
 - Avec DLC et mods pour démontrer le polymorphisme
@@ -159,9 +164,9 @@ contient uniquement :
 
 ---
 
-### Lot B — Hiérarchie ContenuAdditionnel + Export CSV + Vue filtrée + GUI
+### Lot B — Hiérarchie ContenuAdditionnel + Vue filtrée + GUI
 
-**Possède l'arbre complet des contenus additionnels + toute l'interface graphique.**
+**Possède l'arbre complet des contenus additionnels + toute l'interface graphique + le proxy de filtrage.**
 
 #### `src/main.cpp`
 - Basé sur celui de CookingClock
@@ -184,11 +189,6 @@ contient uniquement :
 #### `src/ModGraphique.cpp` et `src/ModGameplay.cpp`
 - Setters des attributs spécifiques
 - `toJson()` avec appel à la version de la mère pour les champs communs
-
-#### `src/CsvExporter.cpp`
-- `charger()` retourne `false` (format asymétrique)
-- `sauvegarder()` : parcourt la Library, aplatit chaque jeu en ligne CSV
-  avec `QTextStream` et séparateur `;`
 
 #### `src/GameFilterProxy.cpp`
 - Hérite `QSortFilterProxyModel`
