@@ -24,7 +24,7 @@ public:
      * @param chemin  Path of the file to read.
      * @return true if the file was read and parsed successfully.
      */
-    bool load(Library* lib, const QString& chemin) override;
+    bool load(Library* lib, const QString& chemin);
 
     /**
      * @brief Write the Library as indented JSON.

@@ -18,10 +18,6 @@
 class CsvExporter : public LibraryIO
 {
 public:
-    // CSV is write-only on purpose.
-    bool load(Library*, const QString&) override {
-        return false;
-    }
 
     /**
      * @brief Dump every Game as a flat CSV row (UTF-8, ';' separator).
