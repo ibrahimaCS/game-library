@@ -5,6 +5,7 @@
 
 #include <QFile>
 #include <QTextStream>
+#include <QStringConverter>
 
 bool CsvExporter::save(const Library* lib, const QString& chemin)
 {
