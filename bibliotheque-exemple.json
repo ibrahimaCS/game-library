@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "type": "Platform",
+      "titre": "PC",
+      "fabricant": "Various",
+      "tags": ["desktop", "gaming", "steam"],
+      "dateAjout": "1981-08-12T00:00:00",
+      "jeux": [
+        {
+          "type": "Game",
+          "titre": "The Witcher 3: Wild Hunt",
+          "annee": 2015,
+          "editeur": "CD Projekt",
+          "note": 9.5,
+          "joue": true,
+          "jaquette": "jaquettes/witcher3.jpg",
+          "tags": ["RPG", "fantasy", "open-world"],
+          "dateAjout": "2015-05-19T00:00:00",
+          "contenus": [
+            {
+              "type": "DLC",
+              "titre": "Hearts of Stone",
+              "nom": "The Witcher 3: Hearts of Stone",
+              "dateSortie": "2015-10-13",
+              "taille": 9663676416,
+              "prix": 9.99
+            },
+            {
+              "type": "DLC",
+              "titre": "Blood and Wine",
+              "nom": "The Witcher 3: Blood and Wine",
+              "dateSortie": "2016-05-31",
+              "taille": 37580963840,
+              "prix": 19.99
+            },
+            {
+              "type": "ModGraphique",
+              "titre": "HD Reworked Project",
+              "nom": "The Witcher 3 HD Reworked Project",
+              "dateSortie": "2022-07-15",
+              "auteur": "Halk Hogan PL",
+              "source": "nexusmods.com/witcher3",
+              "version": "12.0",
+              "resolution": "4K",
+              "pack": "Textures haute definition"
+            }
+          ]
+        },
+        {
+          "type": "Game",
+          "titre": "The Elder Scrolls V: Skyrim",
+          "annee": 2011,
+          "editeur": "Bethesda Softworks",
+          "note": 9.3,
+          "joue": true,
+          "jaquette": "jaquettes/skyrim.jpg",
+          "tags": ["RPG", "fantasy", "open-world", "modable"],
+          "dateAjout": "2011-11-11T00:00:00",
+          "contenus": [
+            {
+              "type": "DLC",
+              "titre": "Dawnguard",
+              "nom": "The Elder Scrolls V: Skyrim - Dawnguard",
+              "dateSortie": "2012-06-26",
+              "taille": 2147483648,
+              "prix": 19.99
+            },
+            {
+              "type": "ModGameplay",
+              "titre": "SkyUI",
+              "nom": "SkyUI",
+              "dateSortie": "2012-01-15",
+              "auteur": "schlangster",
+              "source": "nexusmods.com/skyrim/mods/3863",
+              "version": "5.2",
+              "categorie": "Interface"
+            },
+            {
+              "type": "ModGraphique",
+              "titre": "SMIM",
+              "nom": "Static Mesh Improvement Mod",
+              "dateSortie": "2012-11-27",
+              "auteur": "Brumbek",
+              "source": "nexusmods.com/skyrim/mods/8655",
+              "version": "2.08",
+              "resolution": "HD",
+              "pack": "Amelioration meshes statiques"
+            },
+            {
+              "type": "ModGameplay",
+              "titre": "Alternate Start",
+              "nom": "Alternate Start - Live Another Life",
+              "dateSortie": "2013-03-26",
+              "auteur": "Arthmoor",
+              "source": "nexusmods.com/skyrim/mods/9557",
+              "version": "4.1.4",
+              "categorie": "Scenario"
+            }
+          ]
+        },
+        {
+          "type": "Game",
+          "titre": "Baldur's Gate 3",
+          "annee": 2023,
+          "editeur": "Larian Studios",
+          "note": 9.7,
+          "joue": false,
+          "jaquette": "jaquettes/bg3.jpg",
+          "tags": ["RPG", "fantasy", "D&D", "tactical"],
+          "dateAjout": "2023-08-03T00:00:00",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Cyberpunk 2077",
+          "annee": 2020,
+          "editeur": "CD Projekt",
+          "note": 8.5,
+          "joue": true,
+          "jaquette": "jaquettes/cyberpunk2077.jpg",
+          "tags": ["RPG", "sci-fi", "open-world", "FPS"],
+          "dateAjout": "2020-12-10T00:00:00",
+          "contenus": [
+            {
+              "type": "DLC",
+              "titre": "Phantom Liberty",
+              "nom": "Cyberpunk 2077: Phantom Liberty",
+              "dateSortie": "2023-09-26",
+              "taille": 35433480192,
+              "prix": 29.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Platform",
+      "titre": "PlayStation 5",
+      "fabricant": "Sony",
+      "tags": ["console", "sony"],
+      "dateAjout": "2020-11-12T00:00:00",
+      "jeux": [
+        {
+          "type": "Game",
+          "titre": "God of War Ragnarok",
+          "annee": 2022,
+          "editeur": "Sony Interactive Entertainment",
+          "note": 9.4,
+          "joue": true,
+          "jaquette": "jaquettes/gow_ragnarok.jpg",
+          "tags": ["action", "aventure", "mythologie"],
+          "dateAjout": "2022-11-09T00:00:00",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Horizon Forbidden West",
+          "annee": 2022,
+          "editeur": "Sony Interactive Entertainment",
+          "note": 8.8,
+          "joue": false,
+          "jaquette": "jaquettes/horizon_fw.jpg",
+          "tags": ["action-RPG", "post-apo", "open-world"],
+          "dateAjout": "2022-02-18T00:00:00",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Elden Ring",
+          "annee": 2022,
+          "editeur": "Bandai Namco",
+          "note": 9.6,
+          "joue": true,
+          "jaquette": "jaquettes/elden_ring.jpg",
+          "tags": ["souls-like", "fantasy", "open-world"],
+          "dateAjout": "2022-02-25T00:00:00",
+          "contenus": [
+            {
+              "type": "DLC",
+              "titre": "Shadow of the Erdtree",
+              "nom": "Elden Ring: Shadow of the Erdtree",
+              "dateSortie": "2024-06-21",
+              "taille": 24696061952,
+              "prix": 39.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Platform",
+      "titre": "Nintendo Switch",
+      "fabricant": "Nintendo",
+      "tags": ["console", "nintendo", "portable"],
+      "dateAjout": "2017-03-03T00:00:00",
+      "jeux": [
+        {
+          "type": "Game",
+          "titre": "The Legend of Zelda: Breath of the Wild",
+          "annee": 2017,
+          "editeur": "Nintendo",
+          "note": 9.7,
+          "joue": true,
+          "jaquette": "jaquettes/zelda_botw.jpg",
+          "tags": ["aventure", "open-world", "fantasy"],
+          "dateAjout": "2017-03-03T00:00:00",
+          "successeur": "The Legend of Zelda: Tears of the Kingdom",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "The Legend of Zelda: Tears of the Kingdom",
+          "annee": 2023,
+          "editeur": "Nintendo",
+          "note": 9.6,
+          "joue": true,
+          "jaquette": "jaquettes/zelda_totk.jpg",
+          "tags": ["aventure", "open-world", "fantasy"],
+          "dateAjout": "2023-05-12T00:00:00",
+          "predecesseur": "The Legend of Zelda: Breath of the Wild",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Super Mario Odyssey",
+          "annee": 2017,
+          "editeur": "Nintendo",
+          "note": 9.2,
+          "joue": true,
+          "jaquette": "jaquettes/mario_odyssey.jpg",
+          "tags": ["plateforme", "3D", "famille"],
+          "dateAjout": "2017-10-27T00:00:00",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Animal Crossing: New Horizons",
+          "annee": 2020,
+          "editeur": "Nintendo",
+          "note": 8.9,
+          "joue": false,
+          "jaquette": "jaquettes/ac_nh.jpg",
+          "tags": ["simulation", "casual", "social"],
+          "dateAjout": "2020-03-20T00:00:00",
+          "contenus": []
+        }
+      ]
+    },
+    {
+      "type": "Platform",
+      "titre": "Xbox Series X",
+      "fabricant": "Microsoft",
+      "tags": ["console", "microsoft"],
+      "dateAjout": "2020-11-10T00:00:00",
+      "jeux": [
+        {
+          "type": "Game",
+          "titre": "Halo Infinite",
+          "annee": 2021,
+          "editeur": "Xbox Game Studios",
+          "note": 8.3,
+          "joue": false,
+          "jaquette": "jaquettes/halo_infinite.jpg",
+          "tags": ["FPS", "sci-fi", "multijoueur"],
+          "dateAjout": "2021-12-08T00:00:00",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Forza Horizon 5",
+          "annee": 2021,
+          "editeur": "Xbox Game Studios",
+          "note": 9.0,
+          "joue": true,
+          "jaquette": "jaquettes/forza_horizon5.jpg",
+          "tags": ["course", "open-world", "arcade"],
+          "dateAjout": "2021-11-05T00:00:00",
+          "contenus": []
+        }
+      ]
+    }
+  ]
+}

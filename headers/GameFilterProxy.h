@@ -29,6 +29,15 @@ public:
         Genre = 0x2, ///< Filter on genre / publisher.
         Tags  = 0x4  ///< Filter on associated tags.
     };
+    /**
+     * @enum ModeTri
+     * @brief Critère sur lequel le tri est effectué.
+     */
+    enum ModeTri {
+        ParTitre,  ///< Tri alphabétique sur le titre.
+        ParAnnee,  ///< Tri numérique sur l'année (Game uniquement).
+        ParNote    ///< Tri numérique sur la note (Game uniquement).
+    };
     Q_DECLARE_FLAGS(Criteres, Critere)
 
     /**
@@ -54,12 +63,16 @@ public:
      */
     bool filtreJoue() const;
 
+    ModeTri modeTri() const;
+
 public slots:
     /**
      * @brief Updates the active filter criteria and invalidates the filter.
      * @param criteres New combination of Critere flags.
      */
     void setCriteres(Criteres criteres);
+
+    void setModeTri(ModeTri m);
 
     /**
      * @brief Enables or disables the "Played only" filter.
@@ -87,6 +100,7 @@ protected:
 private:
     Criteres m_criteres; ///< Active text search criteria flags.
     bool m_filtreJoue;   ///< State of the "Played only" filter.
+    ModeTri m_modeTri;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS(GameFilterProxy::Criteres)
