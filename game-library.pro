@@ -32,12 +32,12 @@ HEADERS += \
     headers/GameFilterProxy.h \
     headers/JsonIO.h \
     headers/Library.h \
-    headers/main.h \
     headers/mainwindow.h \
     headers/MediaItem.h \
     headers/Mod.h  \
     headers/ModGameplay.h \
     headers/ModGraphique.h \
+    headers/LibraryIO.h \
     headers/Platform.h
 
 RESOURCES += GameResources.qrc
