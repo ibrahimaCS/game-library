@@ -135,7 +135,7 @@ bool Library::setData(const QModelIndex& index, const QVariant& value, int role)
 
     item->setTitre(value.toString());
 
-    QList<int> roles;
+    QVector<int> roles;
     roles << Qt::DisplayRole << Qt::EditRole;
     emit dataChanged(index, index, roles);
     emit libraryModified();

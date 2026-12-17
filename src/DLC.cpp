@@ -59,7 +59,7 @@ DLC* DLC::fromJson(const QJsonObject& obj)
     const QString titre = obj.value("titre").toString();
     const QString nom = obj.value("nom").toString();
     const QDate dateSortie = QDate::fromString(obj.value("dateSortie").toString(), Qt::ISODate);
-    const qint64 taille = obj.value("taille").toInteger();
+    const qint64 taille = obj.value("taille").toVariant().toLongLong();
     const double prix = obj.value("prix").toDouble();
 
     return new DLC(titre, nom, dateSortie, taille, prix);
