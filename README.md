@@ -42,9 +42,10 @@ GameLibrary/
 │
 ├── icons/                             ← icônes de l'app
 │   ├── app.png
-│   ├── game.png
-│   ├── dlc.png
-│   └── mod.png
+│   ├── platform.svg
+│   ├── game.svg
+│   ├── dlc.svg
+│   └── mod.svg
 │
 ├── headers/                           ← toutes les déclarations (.h)
 │   ├── MediaItem.h
