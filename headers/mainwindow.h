@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <QModelIndex>
+#include <QString>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -14,13 +15,13 @@ class Library;
 class JsonIO;
 class CsvExporter;
 class GameFilterProxy;
+class MediaItem;
 class Game;
 class Platform;
 class DLC;
 class ModGraphique;
 class ModGameplay;
 class QLabel;
-
 
 /**
  * @file mainwindow.h
@@ -45,8 +46,8 @@ public:
      * @brief Build the main window, instantiate the model layer and wire the UI.
      * @param parent Qt parent for ownership.
      */
-    MainWindow(QWidget *parent = nullptr);
-    ~MainWindow();
+    explicit MainWindow(QWidget *parent = nullptr);
+    ~MainWindow() override;
 
     /**
      * @brief Load a JSON library file and populate the tree.
@@ -78,10 +79,11 @@ private slots:
     // Opens a file dialog to pick a new cover art for the current Game.
     void onParcourirJaquette();
 
+    // Saves edits made in the right-hand details panel back into the current item.
+    void onDetailModifie();
+
     // Refreshes the three status bar labels (jeux, joues, fichier).
     void rafraichirStatusBar();
-
-
 
 private:
     /**
@@ -114,7 +116,6 @@ private:
      */
     void afficherModGameplay(ModGameplay* mgp);
 
-
     Ui::MainWindow *ui;
 
     Library* m_library;
@@ -122,11 +123,15 @@ private:
     CsvExporter* m_csvExporter;
     GameFilterProxy* m_proxy;
 
+    MediaItem* m_itemCourant;
     Game* m_jeuCourant;
+    QModelIndex m_indexCourant;
+    bool m_chargementEnCours;
     QString m_cheminFichier;
 
     QLabel* m_statNbJeux;
     QLabel* m_statNbJoues;
-    QLabel* m_statFichier
+    QLabel* m_statFichier;
 };
+
 #endif // MAINWINDOW_H
