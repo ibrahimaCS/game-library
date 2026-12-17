@@ -80,14 +80,6 @@ GameLibrary/
     └── MainWindow.cpp
 ```
 
-### Ce que le `.pro` ajoute
-
-```qmake
-INCLUDEPATH += headers
-HEADERS += headers/MediaItem.h headers/Platform.h ...
-SOURCES += src/main.cpp src/MediaItem.cpp ...
-```
-
 ---
 
 ## Répartition du travail
