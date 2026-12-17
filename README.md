@@ -114,9 +114,13 @@ contient uniquement :
 **Possède l'arbre complet des éléments affichables + le QAbstractItemModel + toute la persistance.**
 
 #### `src/MediaItem.cpp`
-- Constructeur avec initialisation de `m_dateAjout = QDateTime::currentDateTime()`
+- Constructeur minimaliste (pas d'auto-initialisation de `m_dateAjout`)
+- `m_dateAjout` = date de publication, positionnée via `setDateAjout()`
+  et relue depuis le JSON dans `fromJson()`
 - Setters avec émission de signaux (`titreChange`, `tagsChanges`)
 - `ajouterTag` / `retirerTag` avec déduplication
+- Factory statique `fromJson()` : dispatch sur `obj["type"]` pour instancier
+  `Platform` ou `Game`
 
 #### `src/Platform.cpp`
 - Destructeur avec `qDeleteAll(m_jeux)` (propriétaire des jeux)
@@ -142,16 +146,16 @@ contient uniquement :
 - Signal `libraryModified()` émis à chaque mutation
 
 #### `src/JsonIO.cpp`
-- `sauvegarder()` : parcours polymorphe via `item->toJson()` + `QJsonDocument::toJson(Indented)`
-- `charger()` : lecture du JSON, puis appel au Factory Method. Pour chaque item racine :
-  - Dispatch sur `obj["type"]` pour instancier Platform (A) ou directement un Game (A)
+- `save()` : parcours polymorphe via `item->toJson()` + `QJsonDocument::toJson(Indented)`
+- `load()` : lecture du JSON, puis appel au Factory Method. Pour chaque item racine :
+  - Dispatch via `MediaItem::fromJson()` pour instancier Platform (A) ou Game (A)
   - Pour les contenus additionnels : délègue à `ContenuAdditionnel::fromJson()` (statique, écrite par B)
 - **Point clé non-bloquant** : A n'a besoin que de la signature de `ContenuAdditionnel::fromJson()`
   (co-écrite en Phase 1), pas de son implémentation
 
 #### `src/CsvExporter.cpp`
-- `charger()` retourne `false` (format asymétrique)
-- `sauvegarder()` : parcourt la Library, aplatit chaque jeu en ligne CSV
+- `load()` retourne `false` (format asymétrique)
+- `save()` : parcourt la Library, aplatit chaque jeu en ligne CSV
   avec `QTextStream` et séparateur `;`
 
 #### `bibliotheque-exemple.json`

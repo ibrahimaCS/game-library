@@ -1,4 +1,3 @@
-// headers/CsvExporter.h
 #ifndef CSVEXPORTER_H
 #define CSVEXPORTER_H
 
@@ -12,15 +11,21 @@
 
 /**
  * @class CsvExporter
- * @brief Lossy CSV output. No hierarchy, no mods - load() always fails.
+ * @brief Dumps the library as flat CSV.
+ * The hierarchy and the additional contents are dropped on purpose;
+ * load() therefore always fails.
  */
 class CsvExporter : public LibraryIO
 {
 public:
-    /// CSV is write-only on purpose.
-    bool charger(Library*, const QString&) override { return false; }
 
-    bool sauvegarder(const Library* lib, const QString& chemin) override;
+    /**
+     * @brief Dump every Game as a flat CSV row (UTF-8, ';' separator).
+     * @param lib  Library to export.
+     * @param chemin  Destination file path.
+     * @return true if the file was written successfully.
+     */
+    bool save(const Library* lib, const QString& chemin) override;
 };
 
 #endif
