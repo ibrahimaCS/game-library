@@ -5,6 +5,7 @@
 #include <QModelIndex>
 #include <QPersistentModelIndex>
 #include <QString>
+#include <QCloseEvent>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -97,6 +98,11 @@ private slots:
     // Refreshes the three status bar labels (jeux, joues, fichier).
     void rafraichirStatusBar();
 
+    void onAPropos();
+
+protected:
+    void closeEvent(QCloseEvent* event) override;
+
 private:
     /**
      * @brief Fill the "Jeu" page with the selected Game's attributes.
@@ -127,6 +133,8 @@ private:
      * @param mgp ModGameplay currently selected.
      */
     void afficherModGameplay(ModGameplay* mgp);
+
+    void appliquerThemeNuit();
 
     Ui::MainWindow *ui;
 
