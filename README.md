@@ -42,9 +42,10 @@ GameLibrary/
 │
 ├── icons/                             ← icônes de l'app
 │   ├── app.png
-│   ├── game.png
-│   ├── dlc.png
-│   └── mod.png
+│   ├── platform.svg
+│   ├── game.svg
+│   ├── dlc.svg
+│   └── mod.svg
 │
 ├── headers/                           ← toutes les déclarations (.h)
 │   ├── MediaItem.h
@@ -77,14 +78,6 @@ GameLibrary/
     ├── JsonIO.cpp
     ├── CsvExporter.cpp
     └── MainWindow.cpp
-```
-
-### Ce que le `.pro` ajoute
-
-```qmake
-INCLUDEPATH += headers
-HEADERS += headers/MediaItem.h headers/Platform.h ...
-SOURCES += src/main.cpp src/MediaItem.cpp ...
 ```
 
 ---

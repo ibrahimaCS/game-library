@@ -36,6 +36,9 @@ public:
                         const QDateTime& dateAjout = {},
                         const QStringList& tags = {},
                         QObject* parent = nullptr);
+    
+    MediaItem(const QString& titre, QObject* parent)
+            : MediaItem(titre, QDateTime(), QStringList(), parent) {}
     ~MediaItem() override = default;
 
     // Title shown in the view.
