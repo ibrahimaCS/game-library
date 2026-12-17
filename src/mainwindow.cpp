@@ -69,16 +69,43 @@ void afficherJaquette(QPushButton* btn, const QString& chemin)
     }
 }
 
-void remplirComboPredecesseur(QComboBox* combo, Library* library, Game* jeuCourant)
+void remplirComboPredecesseur(QComboBox* combo, Game* jeuCourant)
 {
     combo->clear();
     combo->addItem(QObject::tr("Aucun"), QVariant::fromValue<void*>(nullptr));
 
+    if (!jeuCourant) return;
+
+    // Ne proposer que les jeux de la même plateforme que le jeu courant
+    auto* platParente = qobject_cast<Platform*>(jeuCourant->parent());
+    if (!platParente) return;
+
     int indexSelection = 0;
-    for (Game* g : library->tousLesJeux()) {
+    for (Game* g : platParente->jeux()) {
         if (!g || g == jeuCourant) continue;
         combo->addItem(g->titre(), QVariant::fromValue<void*>(g));
         if (g == jeuCourant->predecesseur()) {
+            indexSelection = combo->count() - 1;
+        }
+    }
+    combo->setCurrentIndex(indexSelection);
+}
+
+void remplirComboSuccesseur(QComboBox* combo, Game* jeuCourant)
+{
+    combo->clear();
+    combo->addItem(QObject::tr("Aucun"), QVariant::fromValue<void*>(nullptr));
+
+    if (!jeuCourant) return;
+
+    auto* platParente = qobject_cast<Platform*>(jeuCourant->parent());
+    if (!platParente) return;
+
+    int indexSelection = 0;
+    for (Game* g : platParente->jeux()) {
+        if (!g || g == jeuCourant) continue;
+        combo->addItem(g->titre(), QVariant::fromValue<void*>(g));
+        if (g == jeuCourant->successeur()) {
             indexSelection = combo->count() - 1;
         }
     }
@@ -173,7 +200,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->spinBox, &QSpinBox::valueChanged, this, &MainWindow::onDetailModifie);     // Ligne Année
     connect(ui->editTitre, &QLineEdit::textEdited, this, &MainWindow::onDetailModifie);   // Ligne Éditeur
     connect(ui->spinNote, &QDoubleSpinBox::valueChanged, this, &MainWindow::onDetailModifie);
-    connect(ui->comboPredecesseur, &QComboBox::currentIndexChanged, this, &MainWindow::onDetailModifie);
+    connect(ui->comboSuccesseur, &QComboBox::currentIndexChanged, this, &MainWindow::onDetailModifie);
     connect(ui->btnDejaJoue, &QCheckBox::toggled, this, &MainWindow::onDetailModifie);
     connect(ui->editTags, &QLineEdit::textEdited, this, &MainWindow::onDetailModifie);
 
@@ -560,7 +587,8 @@ void MainWindow::afficherJeu(Game* jeu)
     ui->btnDejaJoue->setChecked(jeu->estJoue());
     ui->btnAJouer->setChecked(!jeu->estJoue());
     ui->editTags->setText(jeu->tags().join(", "));
-    remplirComboPredecesseur(ui->comboPredecesseur, m_library, jeu);
+    remplirComboPredecesseur(ui->comboPredecesseur, jeu);
+    remplirComboSuccesseur(ui->comboSuccesseur, jeu);
     afficherJaquette(ui->btnJaquette, jeu->jaquette());
 }
 
@@ -645,6 +673,9 @@ void MainWindow::onDetailModifie()
 
         auto* pred = static_cast<Game*>(ui->comboPredecesseur->currentData().value<void*>());
         game->setPredecesseur(pred);
+
+        auto* succ = static_cast<Game*>(ui->comboSuccesseur->currentData().value<void*>());
+        game->setSuccesseur(succ);
     }
     else if (auto* dlc = qobject_cast<DLC*>(m_itemCourant)) {
         const QString nouveauTitre = ui->editNomDLC->text().trimmed();
