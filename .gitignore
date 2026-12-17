@@ -73,3 +73,23 @@ CMakeLists.txt.user*
 *.exe
 .vscode
 GameLibrary*
+
+
+game-library
+
+# Dossiers de build (Qt Creator les crée dans build-*/, qmake peut créer debug/ release/)
+/build/
+/build-*/
+debug/
+release/
+
+# Fichiers générés par qmake pour le linking
+object_script.*.*
+*_plugin_import.cpp
+
+# Traductions compilées (tu as embed_translations, elles sont temporaires)
+*.qm
+
+# Headers générés aussi (pas que moc_*.cpp)
+moc_*.h
+qrc_*.h

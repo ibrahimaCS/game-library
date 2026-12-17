@@ -1,7 +1,7 @@
-#include "MediaItem.h"
-#include "Platform.h"
-#include "Game.h"
-#include "ContenuAdditionnel.h"
+#include "../headers/MediaItem.h"
+#include "../headers/Platform.h"
+#include "../headers/Game.h"
+#include "../headers/ContenuAdditionnel.h"
 #include <QJsonArray>
 
 MediaItem::MediaItem(const QString& titre,

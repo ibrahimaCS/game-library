@@ -1,7 +1,7 @@
-#include "CsvExporter.h"
-#include "Library.h"
-#include "Platform.h"
-#include "Game.h"
+#include "../headers/CsvExporter.h"
+#include "../headers/Library.h"
+#include "../headers/Platform.h"
+#include "../headers/Game.h"
 
 #include <QFile>
 #include <QTextStream>

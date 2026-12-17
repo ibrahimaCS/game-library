@@ -1,9 +1,9 @@
-#include "JsonIO.h"
-#include "Library.h"
-#include "Platform.h"
-#include "Game.h"
-#include "MediaItem.h"
-#include "ContenuAdditionnel.h"
+#include "../headers/JsonIO.h"
+#include "../headers/Library.h"
+#include "../headers/Platform.h"
+#include "../headers/Game.h"
+#include "../headers/MediaItem.h"
+#include "../headers/ContenuAdditionnel.h"
 
 #include <QFile>
 #include <QJsonDocument>

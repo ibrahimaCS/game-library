@@ -1,5 +1,5 @@
-#include "Game.h"
-#include "ContenuAdditionnel.h"
+#include "../headers/Game.h"
+#include "../headers/ContenuAdditionnel.h"
 #include <QJsonArray>
 
 Game::Game(const QString& titre, int annee,

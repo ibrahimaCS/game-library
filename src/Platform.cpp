@@ -1,5 +1,5 @@
-#include "Platform.h"
-#include "Game.h"
+#include "../headers/Platform.h"
+#include "../headers/Game.h"
 #include <QJsonArray>
 
 Platform::Platform(const QString& nom,

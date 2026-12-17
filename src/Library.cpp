@@ -1,8 +1,8 @@
-#include "Library.h"
-#include "MediaItem.h"
-#include "Platform.h"
-#include "Game.h"
-#include "ContenuAdditionnel.h"
+#include "../headers/Library.h"
+#include "../headers/MediaItem.h"
+#include "../headers/Platform.h"
+#include "../headers/Game.h"
+#include "../headers/ContenuAdditionnel.h"
 #include <QIcon>
 
 Library::Library(QObject* parent)
