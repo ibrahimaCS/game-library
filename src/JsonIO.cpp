@@ -8,6 +8,7 @@
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonArray>
+#include <QHash>
 
 
 bool JsonIO::save(const Library* lib, const QString& chemin)
@@ -40,14 +41,31 @@ bool JsonIO::load(Library* lib, const QString& chemin)
 
     const QJsonArray racines = doc.object().value("items").toArray();
     for (const auto& v : racines) {
-        // MediaItem::fromJson handles Platform or Game.
-        // ContenuAdditionnel::fromJson is called
-        // inside Game's own deserialisation step.
         if (auto* item = MediaItem::fromJson(v.toObject())) {
             if (auto* p = qobject_cast<Platform*>(item))
                 lib->ajouterPlateforme(p);
-            // (a Game at root level would be a format error)
         }
     }
+
+    // 2e passe : reconnecter les pointeurs faibles predecesseur / successeur par titre
+    QHash<QString, Game*> parTitre;
+    for (Game* g : lib->tousLesJeux()) {
+        if (g) parTitre.insert(g->titre(), g);
+    }
+
+    for (const auto& v : racines) {
+        const QJsonArray jeuxArr = v.toObject().value("jeux").toArray();
+        for (const auto& jv : jeuxArr) {
+            const QJsonObject jObj = jv.toObject();
+            Game* g = parTitre.value(jObj.value("titre").toString(), nullptr);
+            if (!g) continue;
+
+            const QString pred = jObj.value("predecesseur").toString();
+            const QString succ = jObj.value("successeur").toString();
+            if (!pred.isEmpty()) g->setPredecesseur(parTitre.value(pred, nullptr));
+            if (!succ.isEmpty()) g->setSuccesseur(parTitre.value(succ, nullptr));
+        }
+    }
+
     return true;
 }

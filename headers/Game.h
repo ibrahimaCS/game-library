@@ -103,6 +103,8 @@ public slots:
 
     // Append an additional content and take ownership (no-op if nullptr).
     void ajouterContenu(ContenuAdditionnel* c);
+    // Remove and delete an additional content owned by this game.
+    bool retirerContenu(ContenuAdditionnel* c);
 
 
 signals:

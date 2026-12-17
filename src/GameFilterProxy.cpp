@@ -136,7 +136,7 @@ bool GameFilterProxy::lessThan(const QModelIndex& sourceLeft,
             break;   // égalité -> fallback sur titre
         case ParNote:
             if (jeuLeft->note() != jeuRight->note())
-                return jeuLeft->note() > jeuRight->note();  // note décroissante
+                return jeuLeft->note() < jeuRight->note();  // note décroissante
             break;
         case ParTitre:
         default:

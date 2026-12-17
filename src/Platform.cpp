@@ -23,6 +23,15 @@ void Platform::ajouterJeu(Game* jeu)
     m_jeux.append(jeu);
 }
 
+bool Platform::retirerJeu(Game* jeu)
+{
+    if (!jeu) return false;
+    const int idx = m_jeux.indexOf(jeu);
+    if (idx < 0) return false;
+    delete m_jeux.takeAt(idx);
+    return true;
+}
+
 QJsonObject Platform::toJson() const
 {
     QJsonObject obj;

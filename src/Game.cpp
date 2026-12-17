@@ -36,7 +36,18 @@ void Game::setJoue(bool j)
 
 void Game::ajouterContenu(ContenuAdditionnel* c)
 {
-    if (c) m_contenus.append(c);
+    if (!c) return;
+    c->setParent(this);
+    m_contenus.append(c);
+}
+
+bool Game::retirerContenu(ContenuAdditionnel* c)
+{
+    if (!c) return false;
+    const int idx = m_contenus.indexOf(c);
+    if (idx < 0) return false;
+    delete m_contenus.takeAt(idx);
+    return true;
 }
 
 QJsonObject Game::toJson() const

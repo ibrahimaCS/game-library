@@ -8,6 +8,7 @@
 class MediaItem;
 class Platform;
 class Game;
+class ContenuAdditionnel;
 
 /**
  * @file Library.h
@@ -59,6 +60,13 @@ public slots:
 
     // Remove a top-level Platform. Returns false on invalid index or non-root.
     bool supprimerElement(const QModelIndex& index);
+
+    // Append a Game to a Platform and notify views.
+    void ajouterJeu(Platform* plat, Game* jeu);
+
+    // Append an additional content to a Game and notify views.
+    void ajouterContenu(Game* jeu, ContenuAdditionnel* contenu);
+
 
 
 signals:

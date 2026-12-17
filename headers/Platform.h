@@ -58,6 +58,9 @@ public slots:
     // Append a Game and take ownership of it (no-op if nullptr).
     void ajouterJeu(Game* jeu);
 
+    // Remove and delete a Game owned by this platform.
+    bool retirerJeu(Game* jeu);
+
 private:
     QString m_fabricant;
     QList<Game*> m_jeux;
