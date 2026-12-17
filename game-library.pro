@@ -50,6 +50,12 @@ TRANSLATIONS += \
 CONFIG += lrelease
 CONFIG += embed_translations
 
+doc.commands = doxygen $$PWD/Doxyfile
+QMAKE_EXTRA_TARGETS += doc
+
+archive.commands = cd $$PWD/.. && tar czf game-library-rendu.tar.gz --exclude=build --exclude=.git game-library/
+QMAKE_EXTRA_TARGETS += archive
+
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin

@@ -93,3 +93,6 @@ object_script.*.*
 # Headers générés aussi (pas que moc_*.cpp)
 moc_*.h
 qrc_*.h
+
+
+Doxyfile
