@@ -154,7 +154,7 @@
         <item>
          <widget class="QStackedWidget" name="stackedWidget">
           <property name="currentIndex">
-           <number>2</number>
+           <number>1</number>
           </property>
           <widget class="QWidget" name="pagePlatform">
            <layout class="QGridLayout" name="gridLayout">
@@ -445,7 +445,7 @@ une jaquette</string>
             </item>
             <item>
              <widget class="QWidget" name="formJeuBas" native="true">
-              <layout class="QFormLayout" name="formLayout_2">
+              <layout class="QFormLayout" name="formLayout">
                <item row="0" column="0">
                 <widget class="QLabel" name="label_5">
                  <property name="text">
@@ -484,6 +484,20 @@ une jaquette</string>
                 </layout>
                </item>
                <item row="2" column="0" colspan="2">
+                <layout class="QHBoxLayout" name="horizontalLayout_32">
+                 <item>
+                  <widget class="QLabel" name="label_32">
+                   <property name="text">
+                    <string>Successeur : </string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="comboSuccesseur"/>
+                 </item>
+                </layout>
+               </item>
+               <item row="3" column="0" colspan="2">
                 <widget class="QWidget" name="widgetStatus" native="true">
                  <layout class="QHBoxLayout" name="horizontalLayout_3">
                   <item>
@@ -516,7 +530,7 @@ une jaquette</string>
                  </layout>
                 </widget>
                </item>
-               <item row="3" column="0" colspan="2">
+               <item row="4" column="0" colspan="2">
                 <layout class="QHBoxLayout" name="horizontalLayout_5">
                  <item>
                   <widget class="QLabel" name="label_6">
@@ -534,21 +548,21 @@ une jaquette</string>
                  </item>
                 </layout>
                </item>
+               <item row="5" column="1">
+                <spacer name="verticalSpacer">
+                 <property name="orientation">
+                  <enum>Qt::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>556</width>
+                   <height>64</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
               </layout>
              </widget>
-            </item>
-            <item>
-             <spacer name="verticalSpacer">
-              <property name="orientation">
-               <enum>Qt::Vertical</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>20</width>
-                <height>13</height>
-               </size>
-              </property>
-             </spacer>
             </item>
            </layout>
           </widget>
