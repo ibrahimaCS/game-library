@@ -40,6 +40,8 @@ HEADERS += \
     headers/ModGraphique.h \
     headers/Platform.h
 
+RESOURCES += GameResources.qrc
+
 FORMS += \
     mainwindow.ui
 

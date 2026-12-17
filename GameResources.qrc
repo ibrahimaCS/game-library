@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/app.png</file>
+        <file>icons/dlc.svg</file>
+        <file>icons/game.svg</file>
+        <file>icons/mod.svg</file>
+        <file>icons/platform.svg</file>
+    </qresource>
+</RCC>
