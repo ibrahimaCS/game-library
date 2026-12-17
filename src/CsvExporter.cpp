@@ -5,6 +5,7 @@
 
 #include <QFile>
 #include <QTextStream>
+#include <QTextCodec>
 
 bool CsvExporter::save(const Library* lib, const QString& chemin)
 {
@@ -12,7 +13,7 @@ bool CsvExporter::save(const Library* lib, const QString& chemin)
     if (!f.open(QIODevice::WriteOnly | QIODevice::Text)) return false;
 
     QTextStream out(&f);
-    out.setEncoding(QStringConverter::Utf8);
+    out.setCodec("UTF-8");
 
     // header row - kept close to what a spreadsheet user would expect
     out << "Platform;Game;Year;Publisher;Note;Played;Tags\n";

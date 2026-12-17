@@ -39,7 +39,7 @@ ContenuAdditionnel* ContenuAdditionnel::fromJson(const QJsonObject& obj) {
         return new DLC(titre ,
                        nom,
                        dateSortie,
-                       obj.value("taille").toInteger(),
+                       obj.value("taille").toVariant().toLongLong(),
                        obj.value("prix").toDouble());
     }
 
