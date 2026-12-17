@@ -672,10 +672,18 @@ void MainWindow::onDetailModifie()
         appliquerTags(game, ui->editTags->text());
 
         auto* pred = static_cast<Game*>(ui->comboPredecesseur->currentData().value<void*>());
-        game->setPredecesseur(pred);
+        if (pred != game->predecesseur()) {
+            if (game->predecesseur()) game->predecesseur()->setSuccesseur(nullptr);
+            if (pred) pred->setSuccesseur(game);
+            game->setPredecesseur(pred);
+        }
 
         auto* succ = static_cast<Game*>(ui->comboSuccesseur->currentData().value<void*>());
-        game->setSuccesseur(succ);
+        if (succ != game->successeur()) {
+            if (game->successeur()) game->successeur()->setPredecesseur(nullptr);
+            if (succ) succ->setPredecesseur(game);
+            game->setSuccesseur(succ);
+        }
     }
     else if (auto* dlc = qobject_cast<DLC*>(m_itemCourant)) {
         const QString nouveauTitre = ui->editNomDLC->text().trimmed();
