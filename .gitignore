@@ -95,4 +95,4 @@ moc_*.h
 qrc_*.h
 
 
-Doxyfile*
+Doxyfile

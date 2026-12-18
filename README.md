@@ -5,8 +5,8 @@
 
 ## Auteurs
 
-- **[Ibrahima DIABY](https://github.com/ibrahimaCS)**
-- **[Jean François Ngor SAGNE](https://github.com/sagnefrancois9-crypto)**
+- **Ibrahima DIABY**
+- **Jean François Ngor SAGNE**
 
 ---
 
@@ -30,25 +30,24 @@ série (association réflexive `Game → Game`).
 ## Structure du projet
 
 ```
-game-library/
+GameLibrary/
 │
-├── game-library.pro              ← configuration qmake
-├── Doxyfile                      ← configuration Doxygen
-├── README.md                     ← ce fichier
+├── GameLibrary.pro                    ← configuration qmake
+├── Doxyfile                           ← configuration Doxygen
+├── README.md                          ← ce fichier
 │
-├── mainwindow.ui                 ← layout Qt Designer
-├── GameResources.qrc             ← déclaration des ressources
-├── bibliotheque-exemple.json     ← fichier de test
-├── game-library_fr_FR.ts         ← fichier de traduction
+├── MainWindow.ui                      ← layout Qt Designer
+├── GameResources.qrc                  ← déclaration des ressources
+├── bibliotheque-exemple.json          ← fichier de test (~10 jeux)
 │
-├── icons/                        ← icônes de l'app
+├── icons/                             ← icônes de l'app
 │   ├── app.png
 │   ├── platform.svg
 │   ├── game.svg
 │   ├── dlc.svg
 │   └── mod.svg
 │
-├── headers/                      ← toutes les déclarations (.h)
+├── headers/                           ← toutes les déclarations (.h)
 │   ├── MediaItem.h
 │   ├── Platform.h
 │   ├── Game.h
@@ -62,9 +61,9 @@ game-library/
 │   ├── LibraryIO.h
 │   ├── JsonIO.h
 │   ├── CsvExporter.h
-│   └── mainwindow.h
+│   └── MainWindow.h
 │
-└── src/                          ← toutes les implémentations (.cpp)
+└── src/                               ← toutes les implémentations (.cpp)
     ├── main.cpp
     ├── MediaItem.cpp
     ├── Platform.cpp
@@ -78,65 +77,167 @@ game-library/
     ├── GameFilterProxy.cpp
     ├── JsonIO.cpp
     ├── CsvExporter.cpp
-    └── mainwindow.cpp
+    └── MainWindow.cpp
 ```
 
 ---
+
+## Répartition du travail
+
+
+### Phase 1 — Kick-off commun
+
+**Tous les headers (.h) sont co-écrits ensemble**. Chaque header
+contient uniquement :
+- La déclaration de la classe
+- Les attributs privés/protégés
+- Les signatures publiques (méthodes, slots, signaux)
+- La macro `Q_OBJECT` si applicable
+
+
+À faire aussi en Phase 1 :
+- Format JSON figé (noms des champs exacts)
+- `GameLibrary.pro` initial avec la structure `headers/` et `src/`
+- Création du dépôt Git avec branches `dev-A` et `dev-B`
+
+---
+
+### Lot A — Hiérarchie MediaItem + Modèle Qt + Persistance (JSON + CSV)
+
+**Possède l'arbre complet des éléments affichables + le QAbstractItemModel + toute la persistance.**
+
+#### `src/MediaItem.cpp`
+- Constructeur minimaliste (pas d'auto-initialisation de `m_dateAjout`)
+- `m_dateAjout` = date de publication, positionnée via `setDateAjout()`
+  et relue depuis le JSON dans `fromJson()`
+- Setters avec émission de signaux (`titreChange`, `tagsChanges`)
+- `ajouterTag` / `retirerTag` avec déduplication
+- Factory statique `fromJson()` : dispatch sur `obj["type"]` pour instancier
+  `Platform` ou `Game`
+
+#### `src/Platform.cpp`
+- Destructeur avec `qDeleteAll(m_jeux)` (propriétaire des jeux)
+- `ajouterJeu(Game*)` qui prend la propriété
+- `toJson()` sérialise `fabricant` + tableau de jeux
+- Utilise `metaObject()->className()` pour le champ `"type"`
+
+#### `src/Game.cpp` — plus gros morceau métier
+- Destructeur avec `qDeleteAll(m_contenus)` (propriétaire des contenus)
+- Setters avec émission des signaux `statutJoueChange(bool)` et `noteChangee(double)`
+- `toJson()` sérialise tous les attributs + liste polymorphe des contenus
+  (appelle `c->toJson()` sur chaque, dispatch virtuel)
+- `ajouterContenu(ContenuAdditionnel*)` qui prend la propriété
+- Pour `predecesseur` et `successeur` : sérialisation par titre (références)
+
+#### `src/Library.cpp` — plus gros morceau technique
+- Overrides Qt : `rowCount`, `columnCount`, `data`, `setData`, `index`, `parent`, `flags`
+- Astuce clé : `createIndex(row, col, item)` stocke `MediaItem*` dans `internalPointer()`
+- Détermination des enfants selon le type dynamique (Platform contient Games,
+  Game contient ContenuAdditionnel)
+- Méthodes métier : `ajouterPlateforme`, `supprimerElement`,
+  `nombreDeJeux`, `nombreDeJeuxJoues`
+- Signal `libraryModified()` émis à chaque mutation
+
+#### `src/JsonIO.cpp`
+- `save()` : parcours polymorphe via `item->toJson()` + `QJsonDocument::toJson(Indented)`
+- `load()` : lecture du JSON, puis appel au Factory Method. Pour chaque item racine :
+  - Dispatch via `MediaItem::fromJson()` pour instancier Platform (A) ou Game (A)
+  - Pour les contenus additionnels : délègue à `ContenuAdditionnel::fromJson()` (statique, écrite par B)
+- **Point clé non-bloquant** : A n'a besoin que de la signature de `ContenuAdditionnel::fromJson()`
+  (co-écrite en Phase 1), pas de son implémentation
+
+#### `src/CsvExporter.cpp`
+- `load()` retourne `false` (format asymétrique)
+- `save()` : parcourt la Library, aplatit chaque jeu en ligne CSV
+  avec `QTextStream` et séparateur `;`
+
+#### `bibliotheque-exemple.json`
+- Environ 10 jeux répartis sur 3 plateformes
+- Avec DLC et mods pour démontrer le polymorphisme
+
+#### `GameLibrary.pro`
+- Base sur `CookingClock.pro` avec `INCLUDEPATH += headers` et listes `HEADERS`/`SOURCES`
+  pointant vers les bons dossiers
+
+---
+
+### Lot B — Hiérarchie ContenuAdditionnel + Vue filtrée + GUI
+
+**Possède l'arbre complet des contenus additionnels + toute l'interface graphique + le proxy de filtrage.**
+
+#### `src/main.cpp`
+- Basé sur celui de CookingClock
+- `QApplication`, création `MainWindow`, chargement initial de `bibliotheque-exemple.json`
+
+#### `src/ContenuAdditionnel.cpp`
+- Setters avec émission de `contenuModifie()`
+- **Méthode statique `fromJson()`** (Factory Method) : dispatch selon `obj["type"]`
+  pour créer `DLC`, `ModGraphique` ou `ModGameplay`
+- Cette méthode est appelée par A depuis `JsonIO.cpp` mais B l'écrit
+
+#### `src/DLC.cpp`
+- Setters et `ajouterPrerequis` (référence non-propriétaire)
+- `toJson()` sérialise taille, prix et prérequis (par nom, référence)
+
+#### `src/Mod.cpp`
+- Setters des 3 attributs (`auteur`, `source`, `version`)
+- Pas de `toJson()` (classe abstraite, délégué aux filles)
+
+#### `src/ModGraphique.cpp` et `src/ModGameplay.cpp`
+- Setters des attributs spécifiques
+- `toJson()` avec appel à la version de la mère pour les champs communs
+
+#### `src/GameFilterProxy.cpp`
+- Hérite `QSortFilterProxyModel`
+- Enum `Critere { Titre, Genre, Tags }` avec `Q_DECLARE_FLAGS`
+- Slots `setCriteres`, `setFiltreJoue`
+- Overrides `filterAcceptsRow` (combinaison des critères via ET logique)
+  et `lessThan` (tri par colonne)
+
+#### `src/MainWindow.cpp` + `MainWindow.ui`
+- Basé sur le `MainWindow` de CookingClock
+- Menus Fichier / Édition / Aide
+- Barre d'outils : recherche + cases filtres + combo tri + case « Déjà joués uniquement »
+- `QSplitter` central : `QTreeView` à gauche, panneau détails intégré à droite
+- Panneau détails avec `QDataWidgetMapper` + `QValidator`
+  (QIntValidator 1970–2100 pour `annee`, QDoubleValidator 0.0–10.0 pour `note`)
+- Radios « Déjà joué / À jouer »
+- Barre d'état avec compteurs mis à jour via `Library::libraryModified`
+- Slots fichier : `onNouveau`, `onOuvrir`, `onEnregistrer`,
+  `onEnregistrerSous`, `onImporter`, `onExporterTableur`
+
+---
+
 
 ## Compilation
 
 ### Prérequis
 
-- Qt 6.x (modules `core`, `gui`, `widgets`)
-- Compilateur C++17 (gcc 11+, clang 13+, MSVC 2019+)
-- Doxygen (optionnel, pour générer la documentation)
-- Graphviz (optionnel, pour les diagrammes UML dans la doc)
+- Qt 6.x (avec modules `core`, `gui`, `widgets`)
+- Compilateur C++17 (gcc 9+, clang 10+, MSVC 2019+)
+- Doxygen (optionnel, pour la documentation)
 
 ### Commandes
 
 ```bash
-# Depuis la racine du projet
-mkdir -p build && cd build
-
 # Configuration du projet
-qmake6 ../game-library.pro
+qmake GameLibrary.pro
 
 # Compilation (-j4 pour utiliser 4 cœurs)
 make -j4
 
 # Lancement avec le fichier d'exemple
-./game-library ../bibliotheque-exemple.json
+./GameLibrary bibliotheque-exemple.json
 
-# Ou simplement (QSettings restaure le dernier fichier ouvert)
-./game-library
+# Génération de la documentation Doxygen
+make doc
+# → ouvre doc/html/index.html dans ton navigateur
 ```
 
 ### Sur les machines de l'école
 
-Testé et validé sans warning (`-Wall -Wextra`) avec Qt 6.4.2 et gcc 13
-sous Debian/Ubuntu.
-
----
-
-## Documentation Doxygen
-
-La documentation n'est pas livrée avec les sources (elle est regénérable).
-Pour la produire :
-
-```bash
-# Depuis la racine du projet
-doxygen Doxyfile
-
-# Ou via le Makefile si tu as déjà fait qmake6
-cd build && make doc
-
-# Ouverture
-xdg-open doc/html/index.html
-```
-
-Le Doxyfile est déjà configuré (`PROJECT_NAME`, `INPUT`, `EXTRACT_ALL`,
-`HAVE_DOT`, `UML_LOOK`...) pour parcourir `headers/` et `src/` et générer
-les diagrammes UML automatiques via Graphviz.
+Testé et validé sans warning (`-Wall -Wextra`) sur les machines ENSIIE
+avec Qt 6 et gcc.
 
 ---
 
@@ -144,9 +245,8 @@ les diagrammes UML automatiques via Graphviz.
 
 ### Au lancement
 
-L'application accepte un fichier JSON en argument de ligne de commande.
-Sans argument, elle restaure la dernière session via `QSettings`, et à
-défaut charge `bibliotheque-exemple.json` s'il existe à côté de l'exécutable.
+L'application charge automatiquement le fichier `bibliotheque-exemple.json`
+s'il existe, pour que tu voies tout de suite une collection non vide.
 
 ### Navigation
 
@@ -158,18 +258,17 @@ défaut charge `bibliotheque-exemple.json` s'il existe à côté de l'exécutabl
 
 ### Opérations
 
-| Action              | Raccourci     | Menu                        |
-|---------------------|---------------|-----------------------------|
-| Nouvelle collection | Ctrl+N        | Fichier > Nouveau           |
-| Ouvrir              | Ctrl+O        | Fichier > Ouvrir            |
-| Enregistrer         | Ctrl+S        | Fichier > Enregistrer       |
-| Enregistrer sous    | Ctrl+Shift+S  | Fichier > Enregistrer sous  |
-| Importer            | -             | Fichier > Importer          |
-| Exporter CSV        | -             | Fichier > Exporter tableur  |
-| Ajouter             | Ctrl+A        | Édition > Ajouter           |
-| Supprimer           | Suppr         | Édition > Supprimer         |
-| À propos            | -             | Aide > À propos             |
-| Quitter             | Ctrl+Q        | Fichier > Quitter           |
+| Action              | Raccourci   | Menu                        |
+|---------------------|-------------|-----------------------------|
+| Nouvelle collection | Ctrl+N      | Fichier > Nouveau           |
+| Ouvrir              | Ctrl+O      | Fichier > Ouvrir            |
+| Enregistrer         | Ctrl+S      | Fichier > Enregistrer       |
+| Enregistrer sous    | Ctrl+Shift+S| Fichier > Enregistrer sous  |
+| Importer            | -           | Fichier > Importer          |
+| Exporter CSV        | -           | Fichier > Exporter tableur  |
+| Ajouter             | Ctrl+A      | Édition > Ajouter           |
+| Supprimer           | Suppr       | Édition > Supprimer         |
+| Quitter             | Ctrl+Q      | Fichier > Quitter           |
 
 ---
 
