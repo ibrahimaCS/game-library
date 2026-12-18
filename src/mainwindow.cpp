@@ -13,6 +13,9 @@
 #include "../headers/ModGraphique.h"
 #include "../headers/ModGameplay.h"
 
+#include <QSettings>
+#include <QSet>
+#include <QCloseEvent>
 #include <QComboBox>
 #include <QDate>
 #include <QDateTime>
@@ -69,25 +72,49 @@ void afficherJaquette(QPushButton* btn, const QString& chemin)
     }
 }
 
+
+// "Aucun" en haut, puis la chaine des predecesseurs (immediat -> plus anciens),
+// puis tous les autres jeux de la meme plateforme non dans la chaine.
 void remplirComboPredecesseur(QComboBox* combo, Game* jeuCourant)
 {
     combo->clear();
     combo->addItem(QObject::tr("Aucun"), QVariant::fromValue<void*>(nullptr));
 
-    if (!jeuCourant) return;
+    if (!jeuCourant) {
+        combo->setCurrentIndex(0);
+        return;
+    }
 
-    // Ne proposer que les jeux de la même plateforme que le jeu courant
-    auto* platParente = qobject_cast<Platform*>(jeuCourant->parent());
-    if (!platParente) return;
+    int indexSelection = 0;   // "Aucun" par defaut si pas de chaine
+    QSet<Game*> dejaAjoutes;
 
-    int indexSelection = 0;
-    for (Game* g : platParente->jeux()) {
-        if (!g || g == jeuCourant) continue;
-        combo->addItem(g->titre(), QVariant::fromValue<void*>(g));
-        if (g == jeuCourant->predecesseur()) {
-            indexSelection = combo->count() - 1;
+    // 1. Chaine des predecesseurs : immediat en haut, puis antecedents
+    QSet<Game*> dejaVus;
+    bool premier = true;
+    Game* courant = jeuCourant->predecesseur();
+    while (courant && !dejaVus.contains(courant)) {
+        dejaVus.insert(courant);
+        combo->addItem(courant->titre(), QVariant::fromValue<void*>(courant));
+        dejaAjoutes.insert(courant);
+        if (premier) {
+            indexSelection = combo->count() - 1;   // pre-selectionne l'immediat
+            premier = false;
+        }
+        courant = courant->predecesseur();
+    }
+
+    // 2. Autres jeux de la meme plateforme, non dans la chaine
+    auto* plat = qobject_cast<Platform*>(jeuCourant->parent());
+    if (plat) {
+        for (Game* g : plat->jeux()) {
+            if (!g || g == jeuCourant) continue;
+            if (g == jeuCourant->successeur()) continue;   // pas d'auto-contradiction
+            if (dejaAjoutes.contains(g)) continue;
+            combo->addItem(g->titre(), QVariant::fromValue<void*>(g));
+            dejaAjoutes.insert(g);
         }
     }
+
     combo->setCurrentIndex(indexSelection);
 }
 
@@ -96,19 +123,41 @@ void remplirComboSuccesseur(QComboBox* combo, Game* jeuCourant)
     combo->clear();
     combo->addItem(QObject::tr("Aucun"), QVariant::fromValue<void*>(nullptr));
 
-    if (!jeuCourant) return;
-
-    auto* platParente = qobject_cast<Platform*>(jeuCourant->parent());
-    if (!platParente) return;
+    if (!jeuCourant) {
+        combo->setCurrentIndex(0);
+        return;
+    }
 
     int indexSelection = 0;
-    for (Game* g : platParente->jeux()) {
-        if (!g || g == jeuCourant) continue;
-        combo->addItem(g->titre(), QVariant::fromValue<void*>(g));
-        if (g == jeuCourant->successeur()) {
+    QSet<Game*> dejaAjoutes;
+
+    // 1. Chaine des successeurs : immediat en haut, puis plus recents
+    QSet<Game*> dejaVus;
+    bool premier = true;
+    Game* courant = jeuCourant->successeur();
+    while (courant && !dejaVus.contains(courant)) {
+        dejaVus.insert(courant);
+        combo->addItem(courant->titre(), QVariant::fromValue<void*>(courant));
+        dejaAjoutes.insert(courant);
+        if (premier) {
             indexSelection = combo->count() - 1;
+            premier = false;
+        }
+        courant = courant->successeur();
+    }
+
+    // 2. Autres jeux de la meme plateforme, non dans la chaine
+    auto* plat = qobject_cast<Platform*>(jeuCourant->parent());
+    if (plat) {
+        for (Game* g : plat->jeux()) {
+            if (!g || g == jeuCourant) continue;
+            if (g == jeuCourant->predecesseur()) continue;   // pas d'auto-contradiction
+            if (dejaAjoutes.contains(g)) continue;
+            combo->addItem(g->titre(), QVariant::fromValue<void*>(g));
+            dejaAjoutes.insert(g);
         }
     }
+
     combo->setCurrentIndex(indexSelection);
 }
 
@@ -201,6 +250,9 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->editTitre, &QLineEdit::textEdited, this, &MainWindow::onDetailModifie);   // Ligne Éditeur
     connect(ui->spinNote, &QDoubleSpinBox::valueChanged, this, &MainWindow::onDetailModifie);
     connect(ui->comboSuccesseur, &QComboBox::currentIndexChanged, this, &MainWindow::onDetailModifie);
+    // Navigation vers pred/succ quand on clique dans le combo (activated != currentIndexChanged)
+    connect(ui->comboPredecesseur, &QComboBox::activated, this, &MainWindow::onNavigerVersPredecesseur);
+    connect(ui->comboSuccesseur, &QComboBox::activated, this, &MainWindow::onNavigerVersSuccesseur);
     connect(ui->btnDejaJoue, &QCheckBox::toggled, this, &MainWindow::onDetailModifie);
     connect(ui->editTags, &QLineEdit::textEdited, this, &MainWindow::onDetailModifie);
 
@@ -227,8 +279,21 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->dateModGpSortie, &QDateEdit::dateChanged, this, &MainWindow::onDetailModifie);
     connect(ui->editCategorie, &QLineEdit::textEdited, this, &MainWindow::onDetailModifie);
 
+    // Menu Aide ajoute programmatiquement (pas de modif UI)
+    auto* menuAide = menuBar()->addMenu(tr("&Aide"));
+    auto* actionAPropos = menuAide->addAction(tr("À propos..."));
+    connect(actionAPropos, &QAction::triggered, this, &MainWindow::onAPropos);
+
     onTriChanged(ui->comboBox->currentIndex());
     rafraichirStatusBar();
+
+    // Restaurer la session precedente (QSettings)
+    QSettings settings("ENSIIE", "GameLibrary");
+    restoreGeometry(settings.value("geometry").toByteArray());
+    const QString dernierFichier = settings.value("dernierFichier").toString();
+    if (!dernierFichier.isEmpty() && QFile::exists(dernierFichier)) {
+        chargerFichier(dernierFichier);
+    }
 }
 
 MainWindow::~MainWindow()
@@ -799,3 +864,63 @@ void MainWindow::rafraichirStatusBar()
                                ? tr("Sans titre")
                                : QFileInfo(m_cheminFichier).fileName());
 }
+
+// Menu Aide : À propos
+void MainWindow::onAPropos()
+{
+    QMessageBox::about(this, tr("À propos de GameLibrary"),
+        tr("<h2>GameLibrary 1.0</h2>"
+            "<p>Gestionnaire hierarchique de bibliotheque de jeux video.</p>"
+            "<p><b>Projet LAOA23</b> - ENSIIE 2026-2027</p>"
+            "<p>Developpe par :<br>"
+            "- Ibrahima DIABY<br>"
+            "- Jean Francois Ngor SAGNE</p>"
+            "<p>Code en C++17 avec Qt 6.</p>"));
+}
+
+// Persistance de session (QSettings)
+void MainWindow::closeEvent(QCloseEvent* event)
+{
+    QSettings settings("ENSIIE", "GameLibrary");
+    settings.setValue("geometry", saveGeometry());
+    settings.setValue("dernierFichier", m_cheminFichier);
+    QMainWindow::closeEvent(event);
+}
+
+// Navigation vers un autre jeu via les combos pred/succ
+void MainWindow::onNavigerVersPredecesseur()
+{
+    naviguerVersJeu(static_cast<Game*>(
+        ui->comboPredecesseur->currentData().value<void*>()));
+}
+
+void MainWindow::onNavigerVersSuccesseur()
+{
+    naviguerVersJeu(static_cast<Game*>(
+        ui->comboSuccesseur->currentData().value<void*>()));
+}
+
+void MainWindow::naviguerVersJeu(Game* jeu)
+{
+    if (!jeu) return;
+
+    auto* plat = qobject_cast<Platform*>(jeu->parent());
+    if (!plat) return;
+
+    const int platRow = m_library->items().indexOf(plat);
+    if (platRow < 0) return;
+    const int jeuRow = plat->jeux().indexOf(jeu);
+    if (jeuRow < 0) return;
+
+    // Construire l'index source du jeu puis mapper vers le proxy
+    const QModelIndex platSrc = m_library->index(platRow, 0, QModelIndex());
+    const QModelIndex jeuSrc  = m_library->index(jeuRow, 0, platSrc);
+    const QModelIndex jeuProxy = m_proxy->mapFromSource(jeuSrc);
+
+    if (jeuProxy.isValid()) {
+        ui->treeView->expand(m_proxy->mapFromSource(platSrc));
+        ui->treeView->setCurrentIndex(jeuProxy);
+        ui->treeView->scrollTo(jeuProxy);
+    }
+}
+
