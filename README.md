@@ -104,7 +104,7 @@ qmake6 ../game-library.pro
 # Compilation (-j4 pour utiliser 4 cœurs)
 make -j4
 
-# Lancement avec un fichier JSON passé en argument
+# Lancement avec le fichier d'exemple
 ./game-library ../bibliotheque-exemple.json
 
 # Ou simplement (QSettings restaure le dernier fichier ouvert)
@@ -127,7 +127,7 @@ Pour la produire :
 # Depuis la racine du projet
 doxygen Doxyfile
 
-# Ou via le Makefile si tu as deja fait qmake6
+# Ou via le Makefile si tu as déjà fait qmake6
 cd build && make doc
 
 # Ouverture
@@ -189,3 +189,4 @@ défaut charge `bibliotheque-exemple.json` s'il existe à côté de l'exécutabl
 
 Projet académique ENSIIE — Promotion 2026.
 Code produit dans le cadre du cours LAOA23.
+

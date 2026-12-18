@@ -16,6 +16,8 @@
 #include <QSettings>
 #include <QSet>
 #include <QCloseEvent>
+#include <QApplication>
+#include <QStyle>
 #include <QComboBox>
 #include <QDate>
 #include <QDateTime>
@@ -66,12 +68,15 @@ void afficherJaquette(QPushButton* btn, const QString& chemin)
         btn->setText(QString());
         btn->setIcon(QIcon(pix));
         btn->setIconSize(btn->size() - QSize(8, 8));
+        btn->setProperty("empty", false);
     } else {
         btn->setIcon(QIcon());
         btn->setText(QObject::tr("+ Ajouter\nune jaquette"));
+        btn->setProperty("empty", true);
     }
+    btn->style()->unpolish(btn);
+    btn->style()->polish(btn);
 }
-
 
 // "Aucun" en haut, puis la chaine des predecesseurs (immediat -> plus anciens),
 // puis tous les autres jeux de la meme plateforme non dans la chaine.
@@ -198,6 +203,7 @@ MainWindow::MainWindow(QWidget *parent)
     // 1. Modèle -> Proxy -> TreeView
     m_proxy->setSourceModel(m_library);
     ui->treeView->setModel(m_proxy);
+    ui->treeView->setIconSize(QSize(28, 28));
     ui->treeView->setHeaderHidden(true);
     ui->treeView->setSortingEnabled(true);
     ui->splitter->setSizes({350, 750});
@@ -286,14 +292,23 @@ MainWindow::MainWindow(QWidget *parent)
 
     onTriChanged(ui->comboBox->currentIndex());
     rafraichirStatusBar();
+    // Logo app grande taille dans le coin de la menubar
+    auto* logoLabel = new QLabel(this);
+    logoLabel->setPixmap(QPixmap(":/icons/app.png")
+        .scaled(40, 40, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    logoLabel->setContentsMargins(8, 2, 8, 2);
+    menuBar()->setCornerWidget(logoLabel, Qt::TopLeftCorner);
+    appliquerThemeNuit();
 
-    // Restaurer la session precedente (QSettings)
+    // Restaurer la session precedente
     QSettings settings("ENSIIE", "GameLibrary");
     restoreGeometry(settings.value("geometry").toByteArray());
     const QString dernierFichier = settings.value("dernierFichier").toString();
     if (!dernierFichier.isEmpty() && QFile::exists(dernierFichier)) {
         chargerFichier(dernierFichier);
     }
+
+    setWindowIcon(QIcon());
 }
 
 MainWindow::~MainWindow()
@@ -861,11 +876,10 @@ void MainWindow::rafraichirStatusBar()
     m_statNbJeux->setText(tr("Jeux : %1").arg(m_library->nombreDeJeux()));
     m_statNbJoues->setText(tr("Joués : %1").arg(m_library->nombreDeJeuxJoues()));
     m_statFichier->setText(m_cheminFichier.isEmpty()
-                               ? tr("Sans titre")
-                               : QFileInfo(m_cheminFichier).fileName());
+                                ? tr("Sans titre")
+                                : QFileInfo(m_cheminFichier).fileName());
 }
 
-// Menu Aide : À propos
 void MainWindow::onAPropos()
 {
     QMessageBox::about(this, tr("À propos de GameLibrary"),
@@ -878,7 +892,313 @@ void MainWindow::onAPropos()
             "<p>Code en C++17 avec Qt 6.</p>"));
 }
 
-// Persistance de session (QSettings)
+// Theme Nuit stellaire
+void MainWindow::appliquerThemeNuit()
+{
+    qApp->setStyleSheet(R"(
+        QWidget { font-size: 12pt; }
+        QMenuBar { font-size: 12pt; }
+        QMenu { font-size: 12pt; }
+        QTreeView, QListView { font-size: 12pt; }
+        QGroupBox { font-size: 12pt; }
+        QLabel#labelTitreHeader { font-size: 18pt; font-weight: bold; }
+        QLabel#labelTypeSelectionne { font-size: 11pt; font-weight: bold; }
+
+
+        /* Taille de police globale */
+        QWidget { font-size: 12pt; }
+
+        /* Entetes plus grands pour marquer la hierarchie */
+        QLabel#labelTypeSelectionne { font-size: 11pt; font-weight: bold; }
+        QLabel#labelTitreHeader { font-size: 17pt; font-weight: bold; }
+
+        /* Menubar un peu plus visible */
+        QMenuBar { font-size: 11pt; }
+        QMenu { font-size: 12pt; }
+
+        /* Arbre : items a 12pt pour la lisibilite */
+        QTreeView, QListView { font-size: 12pt; }
+
+        /* GroupBox titles */
+        QGroupBox { font-size: 13pt; }
+
+
+                /* Toolbar : Ajouter / Supprimer */
+        QToolBar {
+            background-color: #252b4a;
+            border-bottom: 1px solid #d4af37;
+            spacing: 10px;
+            padding: 6px;
+        }
+        QToolButton {
+            background-color: #3a4269;
+            color: #e8e8f0;
+            border: 1px solid #d4af37;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-size: 11pt;
+            font-weight: bold;
+            min-width: 100px;
+        }
+        QToolButton:hover {
+            background-color: #d4af37;
+            color: #1a1f3a;
+        }
+        QToolButton:pressed {
+            background-color: #ffe067;
+            color: #1a1f3a;
+        }
+
+
+        /* ===== Dialogs (QFileDialog, QMessageBox, QInputDialog) ===== */
+        QDialog { background-color: #1a1f3a; color: #e8e8f0; }
+        QDialog QLabel { color: #e8e8f0; font-size: 11pt; }
+
+        /* File dialog : liste et arborescence des fichiers */
+        QFileDialog QListView, QFileDialog QTreeView {
+            background-color: #4a5582;
+            alternate-background-color: #525d8c;
+            color: #ffffff;
+            border: 1px solid #d4af37;
+            font-size: 11pt;
+        }
+        QFileDialog QListView::item:selected,
+        QFileDialog QTreeView::item:selected {
+            background-color: #d4af37;
+            color: #1a1f3a;
+        }
+        QFileDialog QListView::item:hover,
+        QFileDialog QTreeView::item:hover {
+            background-color: #5f6ba0;
+        }
+
+        /* File dialog : barre d'outils (fleches, dossier parent, etc) */
+        QFileDialog QToolButton {
+            background-color: #3a4269;
+            color: #ffffff;
+            border: 1px solid #4a5fc1;
+            border-radius: 3px;
+            padding: 4px 8px;
+            min-width: 20px;
+        }
+        QFileDialog QToolButton:hover {
+            background-color: #d4af37;
+            color: #1a1f3a;
+            border: 1px solid #d4af37;
+        }
+
+        /* File dialog : champs de saisie et combos */
+        QFileDialog QLineEdit, QFileDialog QComboBox {
+            background-color: #0f1226;
+            color: #ffffff;
+            border: 1px solid #d4af37;
+            padding: 4px;
+            font-size: 11pt;
+        }
+
+        /* File dialog : panneau lateral (favoris, Home, etc) */
+        QFileDialog QSidebarWidget, QFileDialog QListView[uniformItemSizes="true"] {
+            background-color: #252b4a;
+            color: #ffffff;
+        }
+
+
+        /* File dialog : entetes de colonnes (Name, Size, Type, Date) */
+        QFileDialog QHeaderView {
+            background-color: #1a1f3a;
+        }
+        QFileDialog QHeaderView::section {
+            background-color: #1a1f3a;
+            color: #d4af37;
+            padding: 6px 8px;
+            border: none;
+            border-right: 1px solid #d4af37;
+            border-bottom: 2px solid #d4af37;
+            font-weight: bold;
+            font-size: 11pt;
+        }
+        QFileDialog QHeaderView::section:hover {
+            background-color: #252b4a;
+            color: #ffe067;
+        }
+
+        /* File dialog : liste principale -- texte des fichiers en blanc visible */
+        QFileDialog QListView::item,
+        QFileDialog QTreeView::item {
+            color: #ffffff;
+            padding: 4px;
+        }
+
+        /* File dialog : panneau lateral gauche (favoris, dossiers) */
+        QFileDialog QListView {
+            color: #ffffff;
+        }
+        QFileDialog QFrame {
+            background-color: #252b4a;
+            color: #ffffff;
+        }
+
+        /* Boutons Open / Cancel du dialogue : deja stylees par QPushButton,
+           mais on force la lisibilite */
+        QFileDialog QPushButton {
+            min-width: 90px;
+            padding: 6px 14px;
+            font-size: 11pt;
+        }
+
+        /* QMessageBox */
+        QMessageBox { background-color: #1a1f3a; }
+        QMessageBox QLabel { color: #e8e8f0; font-size: 11pt; }
+        QMessageBox QPushButton { min-width: 80px; }
+
+        /* QInputDialog */
+        QInputDialog { background-color: #1a1f3a; }
+        QInputDialog QLabel { color: #e8e8f0; font-size: 11pt; }
+
+
+        /* Fond principal */
+        QMainWindow, QDialog { background-color: #1a1f3a; }
+        QWidget { color: #e8e8f0; }
+        QStackedWidget > QWidget { background-color: #1a1f3a; }
+
+        /* Groupes */
+        QGroupBox {
+            background-color: #252b4a;
+            border: 1px solid #3a4269;
+            border-radius: 6px;
+            margin-top: 12px;
+            padding-top: 8px;
+        }
+        QGroupBox::title {
+            color: #d4af37;
+            subcontrol-origin: margin;
+            left: 10px;
+            padding: 0 5px;
+            font-weight: bold;
+        }
+
+        /* Champs de saisie */
+        QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit, QTextEdit {
+            background-color: #0f1226;
+            color: #e8e8f0;
+            border: 1px solid #3a4269;
+            border-radius: 3px;
+            padding: 4px;
+            selection-background-color: #d4af37;
+            selection-color: #1a1f3a;
+        }
+        QLineEdit:focus, QComboBox:focus, QSpinBox:focus,
+        QDoubleSpinBox:focus, QDateEdit:focus {
+            border: 1px solid #d4af37;
+        }
+
+        /* Arborescence */
+                /* Arborescence - fond clair pour voir les icones noires */
+        QTreeView, QListView {
+            background-color: #4a5582;
+            alternate-background-color: #525d8c;
+            color: #ffffff;
+            border: 1px solid #d4af37;
+            padding: 4px;
+        }
+        QTreeView::item {
+            padding: 3px;
+            min-height: 22px;
+        }
+        QTreeView::item:selected, QListView::item:selected {
+            background-color: #d4af37;
+            color: #1a1f3a;
+            border-left: 3px solid #ffe067;
+        }
+        QTreeView::item:hover, QListView::item:hover {
+            background-color: #5f6ba0;
+        }
+
+        /* Menus */
+        QMenuBar {
+            background-color: #0f1226;
+            color: #e8e8f0;
+            border-bottom: 1px solid #d4af37;
+        }
+        QMenuBar::item:selected { background-color: #d4af37; color: #1a1f3a; }
+        QMenu {
+            background-color: #252b4a;
+            color: #e8e8f0;
+            border: 1px solid #d4af37;
+        }
+        QMenu::item:selected { background-color: #d4af37; color: #1a1f3a; }
+
+        /* Boutons */
+        QPushButton {
+            background-color: #3a4269;
+            color: #e8e8f0;
+            border: 1px solid #4a5fc1;
+            border-radius: 4px;
+            padding: 5px 14px;
+        }
+        QPushButton:hover {
+            background-color: #4a5fc1;
+            border: 1px solid #d4af37;
+        }
+        QPushButton:pressed { background-color: #d4af37; color: #1a1f3a; }
+
+        /* Zone jaquette : drop zone doree quand vide */
+        QPushButton#btnJaquette[empty="true"] {
+            background-color: #0f1226;
+            color: #d4af37;
+            border: 2px dashed #d4af37;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        QPushButton#btnJaquette[empty="true"]:hover {
+            background-color: #15193a;
+            border: 2px dashed #ffe067;
+            color: #ffe067;
+        }
+        QPushButton#btnJaquette[empty="false"] {
+            background-color: #252b4a;
+            border: 1px solid #d4af37;
+            border-radius: 4px;
+            padding: 2px;
+        }
+
+        /* Status bar */
+        QStatusBar {
+            background-color: #0f1226;
+            color: #d4af37;
+            border-top: 1px solid #d4af37;
+        }
+        QStatusBar QLabel { color: #d4af37; }
+
+        /* Barre de defilement */
+        QScrollBar:vertical { background-color: #0f1226; width: 10px; }
+        QScrollBar::handle:vertical {
+            background-color: #3a4269;
+            border-radius: 5px;
+            min-height: 20px;
+        }
+        QScrollBar::handle:vertical:hover { background-color: #d4af37; }
+        QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+
+        /* Cases a cocher */
+        QCheckBox, QRadioButton { color: #e8e8f0; }
+        QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+            background-color: #d4af37;
+            border: 1px solid #d4af37;
+        }
+
+        /* Labels d'en-tete en dore */
+        QLabel#labelTypeSelectionne, QLabel#labelTitreHeader {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        /* Splitter */
+        QSplitter::handle { background-color: #3a4269; }
+    )");
+}
+
 void MainWindow::closeEvent(QCloseEvent* event)
 {
     QSettings settings("ENSIIE", "GameLibrary");
@@ -923,4 +1243,3 @@ void MainWindow::naviguerVersJeu(Game* jeu)
         ui->treeView->scrollTo(jeuProxy);
     }
 }
-

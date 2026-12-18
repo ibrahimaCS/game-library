@@ -2,10 +2,10 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <QCloseEvent>
 #include <QModelIndex>
 #include <QPersistentModelIndex>
 #include <QString>
+#include <QCloseEvent>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -98,7 +98,6 @@ private slots:
     // Refreshes the three status bar labels (jeux, joues, fichier).
     void rafraichirStatusBar();
 
-    // Menu Aide (ajoute programmatiquement, pas via UI)
     void onAPropos();
 
     // Navigation via les combos pred/succ
@@ -106,7 +105,6 @@ private slots:
     void onNavigerVersSuccesseur();
 
 protected:
-    // Sauvegarde geometrie et dernier fichier a la fermeture (QSettings).
     void closeEvent(QCloseEvent* event) override;
 
 private:
@@ -140,7 +138,9 @@ private:
      */
     void afficherModGameplay(ModGameplay* mgp);
 
-    // Selectionne le jeu cible dans le treeView (bascule l'arbre).
+    void appliquerThemeNuit();
+
+    // Selectionne le jeu cible dans le treeView
     void naviguerVersJeu(Game* jeu);
 
     Ui::MainWindow *ui;
