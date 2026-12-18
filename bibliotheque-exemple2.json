@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "type": "Platform",
+      "titre": "Steam Deck",
+      "fabricant": "Valve",
+      "tags": [
+        "handheld",
+        "linux",
+        "proton"
+      ],
+      "dateAjout": "2022-02-25T00:00:00",
+      "jeux": [
+        {
+          "type": "Game",
+          "titre": "Persona 3 Reload",
+          "annee": 2024,
+          "editeur": "Atlus",
+          "note": 8.7,
+          "joue": false,
+          "jaquette": "covers/p3_reload.jpg",
+          "tags": [
+            "JRPG",
+            "social-sim",
+            "turn-based"
+          ],
+          "dateAjout": "2024-02-02T00:00:00",
+          "successeur": "Persona 5 Royal",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Persona 5 Royal",
+          "annee": 2022,
+          "editeur": "Atlus",
+          "note": 9.5,
+          "joue": true,
+          "jaquette": "covers/p5_royal.jpg",
+          "tags": [
+            "JRPG",
+            "social-sim",
+            "turn-based"
+          ],
+          "dateAjout": "2022-10-21T00:00:00",
+          "predecesseur": "Persona 3 Reload",
+          "successeur": "Metaphor: ReFantazio",
+          "contenus": [
+            {
+              "type": "DLC",
+              "titre": "Kasumi Costume Pack",
+              "nom": "Persona 5 Royal: Kasumi Costume Pack",
+              "dateSortie": "2022-10-21",
+              "taille": 1073741824,
+              "prix": 4.99
+            }
+          ]
+        },
+        {
+          "type": "Game",
+          "titre": "Metaphor: ReFantazio",
+          "annee": 2024,
+          "editeur": "Sega",
+          "note": 9.2,
+          "joue": false,
+          "jaquette": "covers/metaphor.jpg",
+          "tags": [
+            "JRPG",
+            "fantasy",
+            "strategy"
+          ],
+          "dateAjout": "2024-10-11T00:00:00",
+          "predecesseur": "Persona 5 Royal",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Hollow Knight",
+          "annee": 2017,
+          "editeur": "Team Cherry",
+          "note": 9.4,
+          "joue": true,
+          "jaquette": "covers/hollow_knight.jpg",
+          "tags": [
+            "metroidvania",
+            "indie",
+            "2D"
+          ],
+          "dateAjout": "2018-06-12T00:00:00",
+          "contenus": [
+            {
+              "type": "ModGraphique",
+              "titre": "Hallownest Shader Pack",
+              "nom": "Hallownest Shader Pack",
+              "dateSortie": "2023-01-19",
+              "auteur": "Mireille V.",
+              "source": "moddb.com/hollow-knight/shaders",
+              "version": "1.4.0",
+              "resolution": "1440p",
+              "pack": "Eclairage ambiant"
+            },
+            {
+              "type": "ModGameplay",
+              "titre": "Boss Rush Compass",
+              "nom": "Boss Rush Compass",
+              "dateSortie": "2021-09-04",
+              "auteur": "Kaito Sato",
+              "source": "github.com/ksato/hk-compass",
+              "version": "2.1.0",
+              "categorie": "Navigation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Platform",
+      "titre": "PlayStation 2",
+      "fabricant": "Sony Computer Entertainment",
+      "tags": [
+        "retro",
+        "dvd",
+        "classic"
+      ],
+      "dateAjout": "2000-03-04T00:00:00",
+      "jeux": [
+        {
+          "type": "Game",
+          "titre": "Final Fantasy X",
+          "annee": 2001,
+          "editeur": "Square Enix",
+          "note": 9.1,
+          "joue": true,
+          "jaquette": "covers/ffx.jpg",
+          "tags": [
+            "JRPG",
+            "classique",
+            "histoire"
+          ],
+          "dateAjout": "2002-05-29T00:00:00",
+          "successeur": "Final Fantasy XII",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Final Fantasy XII",
+          "annee": 2006,
+          "editeur": "Square Enix",
+          "note": 8.6,
+          "joue": false,
+          "jaquette": "covers/ffxii.jpg",
+          "tags": [
+            "JRPG",
+            "gambits",
+            "ivalice"
+          ],
+          "dateAjout": "2007-02-23T00:00:00",
+          "predecesseur": "Final Fantasy X",
+          "contenus": []
+        }
+      ]
+    },
+    {
+      "type": "Platform",
+      "titre": "GameCube",
+      "fabricant": "Nintendo",
+      "tags": [
+        "retro",
+        "mini-dvd",
+        "cube"
+      ],
+      "dateAjout": "2001-09-14T00:00:00",
+      "jeux": [
+        {
+          "type": "Game",
+          "titre": "Metroid Prime",
+          "annee": 2002,
+          "editeur": "Retro Studios",
+          "note": 9.5,
+          "joue": true,
+          "jaquette": "covers/metroid_prime.jpg",
+          "tags": [
+            "aventure-FPS",
+            "sci-fi",
+            "exploration"
+          ],
+          "dateAjout": "2003-03-21T00:00:00",
+          "successeur": "Metroid Prime 2: Echoes",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Metroid Prime 2: Echoes",
+          "annee": 2004,
+          "editeur": "Retro Studios",
+          "note": 8.8,
+          "joue": false,
+          "jaquette": "covers/metroid_prime_2.jpg",
+          "tags": [
+            "aventure-FPS",
+            "sci-fi",
+            "exploration"
+          ],
+          "dateAjout": "2004-11-26T00:00:00",
+          "predecesseur": "Metroid Prime",
+          "contenus": []
+        }
+      ]
+    },
+    {
+      "type": "Platform",
+      "titre": "Dreamcast",
+      "fabricant": "Sega",
+      "tags": [
+        "retro",
+        "arcade",
+        "GD-ROM"
+      ],
+      "dateAjout": "1998-11-27T00:00:00",
+      "jeux": [
+        {
+          "type": "Game",
+          "titre": "Shenmue",
+          "annee": 1999,
+          "editeur": "Sega AM2",
+          "note": 8.4,
+          "joue": true,
+          "jaquette": "covers/shenmue.jpg",
+          "tags": [
+            "QTE",
+            "enquete",
+            "yokosuka"
+          ],
+          "dateAjout": "2000-12-01T00:00:00",
+          "successeur": "Shenmue II",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Shenmue II",
+          "annee": 2001,
+          "editeur": "Sega AM2",
+          "note": 8.6,
+          "joue": false,
+          "jaquette": "covers/shenmue2.jpg",
+          "tags": [
+            "QTE",
+            "enquete",
+            "hong-kong"
+          ],
+          "dateAjout": "2001-11-23T00:00:00",
+          "predecesseur": "Shenmue",
+          "contenus": []
+        }
+      ]
+    }
+  ]
+}
