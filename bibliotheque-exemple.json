@@ -10,6 +10,33 @@
       "jeux": [
         {
           "type": "Game",
+          "titre": "The Witcher",
+          "annee": 2007,
+          "editeur": "CD Projekt",
+          "note": 8.2,
+          "joue": true,
+          "jaquette": "jaquettes/witcher1.jpg",
+          "tags": ["RPG", "fantasy", "dark-fantasy"],
+          "dateAjout": "2007-10-26T00:00:00",
+          "successeur": "The Witcher 2: Assassins of Kings",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "The Witcher 2: Assassins of Kings",
+          "annee": 2011,
+          "editeur": "CD Projekt",
+          "note": 8.9,
+          "joue": true,
+          "jaquette": "jaquettes/witcher2.jpg",
+          "tags": ["RPG", "fantasy", "dark-fantasy"],
+          "dateAjout": "2011-05-17T00:00:00",
+          "predecesseur": "The Witcher",
+          "successeur": "The Witcher 3: Wild Hunt",
+          "contenus": []
+        },
+        {
+          "type": "Game",
           "titre": "The Witcher 3: Wild Hunt",
           "annee": 2015,
           "editeur": "CD Projekt",
@@ -18,6 +45,7 @@
           "jaquette": "jaquettes/witcher3.jpg",
           "tags": ["RPG", "fantasy", "open-world"],
           "dateAjout": "2015-05-19T00:00:00",
+          "predecesseur": "The Witcher 2: Assassins of Kings",
           "contenus": [
             {
               "type": "DLC",
@@ -45,6 +73,55 @@
               "version": "12.0",
               "resolution": "4K",
               "pack": "Textures haute definition"
+            }
+          ]
+        },
+        {
+          "type": "Game",
+          "titre": "Dark Souls",
+          "annee": 2011,
+          "editeur": "FromSoftware",
+          "note": 9.1,
+          "joue": true,
+          "jaquette": "jaquettes/dark_souls.jpg",
+          "tags": ["souls-like", "dark-fantasy", "difficile"],
+          "dateAjout": "2012-08-24T00:00:00",
+          "successeur": "Dark Souls II",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Dark Souls II",
+          "annee": 2014,
+          "editeur": "FromSoftware",
+          "note": 8.5,
+          "joue": true,
+          "jaquette": "jaquettes/dark_souls_2.jpg",
+          "tags": ["souls-like", "dark-fantasy", "difficile"],
+          "dateAjout": "2014-04-25T00:00:00",
+          "predecesseur": "Dark Souls",
+          "successeur": "Dark Souls III",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Dark Souls III",
+          "annee": 2016,
+          "editeur": "FromSoftware",
+          "note": 9.2,
+          "joue": true,
+          "jaquette": "jaquettes/dark_souls_3.jpg",
+          "tags": ["souls-like", "dark-fantasy", "difficile"],
+          "dateAjout": "2016-04-12T00:00:00",
+          "predecesseur": "Dark Souls II",
+          "contenus": [
+            {
+              "type": "DLC",
+              "titre": "The Ringed City",
+              "nom": "Dark Souls III: The Ringed City",
+              "dateSortie": "2017-03-28",
+              "taille": 4294967296,
+              "prix": 14.99
             }
           ]
         },
@@ -144,6 +221,19 @@
       "jeux": [
         {
           "type": "Game",
+          "titre": "God of War",
+          "annee": 2018,
+          "editeur": "Sony Interactive Entertainment",
+          "note": 9.3,
+          "joue": true,
+          "jaquette": "jaquettes/gow_2018.jpg",
+          "tags": ["action", "aventure", "mythologie"],
+          "dateAjout": "2018-04-20T00:00:00",
+          "successeur": "God of War Ragnarok",
+          "contenus": []
+        },
+        {
+          "type": "Game",
           "titre": "God of War Ragnarok",
           "annee": 2022,
           "editeur": "Sony Interactive Entertainment",
@@ -152,6 +242,20 @@
           "jaquette": "jaquettes/gow_ragnarok.jpg",
           "tags": ["action", "aventure", "mythologie"],
           "dateAjout": "2022-11-09T00:00:00",
+          "predecesseur": "God of War",
+          "contenus": []
+        },
+        {
+          "type": "Game",
+          "titre": "Horizon Zero Dawn",
+          "annee": 2017,
+          "editeur": "Sony Interactive Entertainment",
+          "note": 8.9,
+          "joue": true,
+          "jaquette": "jaquettes/horizon_zd.jpg",
+          "tags": ["action-RPG", "post-apo", "open-world"],
+          "dateAjout": "2017-02-28T00:00:00",
+          "successeur": "Horizon Forbidden West",
           "contenus": []
         },
         {
@@ -164,6 +268,7 @@
           "jaquette": "jaquettes/horizon_fw.jpg",
           "tags": ["action-RPG", "post-apo", "open-world"],
           "dateAjout": "2022-02-18T00:00:00",
+          "predecesseur": "Horizon Zero Dawn",
           "contenus": []
         },
         {
@@ -269,6 +374,19 @@
         },
         {
           "type": "Game",
+          "titre": "Forza Horizon 4",
+          "annee": 2018,
+          "editeur": "Xbox Game Studios",
+          "note": 9.1,
+          "joue": true,
+          "jaquette": "jaquettes/forza_horizon4.jpg",
+          "tags": ["course", "open-world", "arcade"],
+          "dateAjout": "2018-10-02T00:00:00",
+          "successeur": "Forza Horizon 5",
+          "contenus": []
+        },
+        {
+          "type": "Game",
           "titre": "Forza Horizon 5",
           "annee": 2021,
           "editeur": "Xbox Game Studios",
@@ -277,6 +395,7 @@
           "jaquette": "jaquettes/forza_horizon5.jpg",
           "tags": ["course", "open-world", "arcade"],
           "dateAjout": "2021-11-05T00:00:00",
+          "predecesseur": "Forza Horizon 4",
           "contenus": []
         }
       ]

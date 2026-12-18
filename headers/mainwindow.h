@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QCloseEvent>
 #include <QModelIndex>
 #include <QPersistentModelIndex>
 #include <QString>
@@ -97,6 +98,17 @@ private slots:
     // Refreshes the three status bar labels (jeux, joues, fichier).
     void rafraichirStatusBar();
 
+    // Menu Aide (ajoute programmatiquement, pas via UI)
+    void onAPropos();
+
+    // Navigation via les combos pred/succ
+    void onNavigerVersPredecesseur();
+    void onNavigerVersSuccesseur();
+
+protected:
+    // Sauvegarde geometrie et dernier fichier a la fermeture (QSettings).
+    void closeEvent(QCloseEvent* event) override;
+
 private:
     /**
      * @brief Fill the "Jeu" page with the selected Game's attributes.
@@ -127,6 +139,9 @@ private:
      * @param mgp ModGameplay currently selected.
      */
     void afficherModGameplay(ModGameplay* mgp);
+
+    // Selectionne le jeu cible dans le treeView (bascule l'arbre).
+    void naviguerVersJeu(Game* jeu);
 
     Ui::MainWindow *ui;
 

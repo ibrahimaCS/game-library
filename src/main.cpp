@@ -4,6 +4,7 @@
 #include <QIcon>
 #include <QFile>
 #include <QLocale>
+#include <QDebug>
 #include <QTranslator>
 
 int main(int argc, char *argv[])
@@ -29,10 +30,21 @@ int main(int argc, char *argv[])
     MainWindow w;
     w.show();
 
-    // Charger le fichier d'exemple s'il existe a cote de l'executable
-    const QString fichier = "bibliotheque-exemple.json";
-    if(QFile::exists(fichier)){
-        w.chargerFichier(fichier);
+    // Priorite au fichier passe en argument de ligne de commande.
+    // Sinon, QSettings a deja restaure le dernier fichier ouvert.
+    // En dernier recours, on tente le fichier d'exemple s'il existe.
+    if (argc > 1) {
+        const QString argFichier = QString::fromLocal8Bit(argv[1]);
+        if (QFile::exists(argFichier)) {
+            w.chargerFichier(argFichier);
+        } else {
+            qWarning() << "Fichier introuvable :" << argFichier;
+        }
+    } else {
+        const QString fichier = "bibliotheque-exemple.json";
+        if (QFile::exists(fichier)) {
+            w.chargerFichier(fichier);
+        }
     }
     
     return a.exec();
